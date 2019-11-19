@@ -100,3 +100,49 @@ SELECT
 	jahrArt.art_name
 FROM xJahrArt jahrArt
 ```
+
+### Ort Zuordnungen
+```
+WITH RECURSIVE ortzuordnungen AS (
+		SELECT
+			adm.id,
+			id_ort1_id,
+			orta.histor,
+			(CASE WHEN length(orta.namekurz) > 0 THEN orta.namekurz ELSE orta.namelang END) as ort_name,
+			id_ort2_id,
+			"vonDat_start" as von_datum,
+			(CASE WHEN "bisDat_end" != null THEN "bisDat_end" ELSE "bisDat_start" END) as bis_datum,
+			id_quelle_id,
+			orta.adm_lvl_id
+		FROM "MioeDB_tbl_adm_zuordnung" adm
+		LEFT JOIN (
+			SELECT ma.id as id, ma.histor_ort as histor, ma.adm_lvl_id as adm_lvl_id, oa.ort_namekurz as namekurz, oa.ort_namelang as namelang
+			FROM "MioeDB_tbl_mioe_orte" ma 
+			LEFT JOIN "OrteDB_tbl_orte" oa ON ma.id_orte_id = oa.id
+		) as orta on adm.id_ort1_id = orta.id
+		WHERE
+			id_ort1_id = 193  -- GESUCHTE ORTSID
+	UNION 
+		SELECT
+			z.id,
+			z.id_ort1_id,
+			ortb.histor,
+			(CASE WHEN length(ortb.namekurz) > 0 THEN ortb.namekurz ELSE ortb.namelang END) as ort_name,
+			z.id_ort2_id,
+			z."vonDat_start" as von_datum,
+			(CASE WHEN z."bisDat_end" != null THEN z."bisDat_end" ELSE z."bisDat_start" END) as bis_datum,
+			z.id_quelle_id,
+			ortb.adm_lvl_id
+		FROM "MioeDB_tbl_adm_zuordnung" z
+		LEFT JOIN (
+			SELECT mb.id as id, mb.histor_ort as histor, mb.adm_lvl_id as adm_lvl_id, ob.ort_namekurz as namekurz, ob.ort_namelang as namelang
+			FROM "MioeDB_tbl_mioe_orte" mb 
+			LEFT JOIN "OrteDB_tbl_orte" ob ON mb.id_orte_id = ob.id
+		) as ortb on z.id_ort1_id = ortb.id
+		INNER JOIN ortzuordnungen o ON o.id_ort2_id = z.id_ort1_id
+) 
+
+SELECT *
+FROM ortzuordnungen
+ORDER BY adm_lvl_id ASC, von_datum ASC
+```
