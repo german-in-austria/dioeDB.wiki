@@ -37,11 +37,12 @@ LEFT JOIN "OrteDB_tbl_orte" ort ON m_orte.id_orte_id = ort.id
 ORDER BY ort_name
 ```
 
+### Verfügbare Jahre ermitteln
 ```
-SELECT EXTRACT(YEAR FROM erheb_datum) AS "year"
+SELECT EXTRACT(YEAR FROM erheb_datum) AS year
 FROM "MioeDB_tbl_volkszaehlung"
 GROUP BY EXTRACT(YEAR FROM erheb_datum)
-ORDER BY "year" ASC
+ORDER BY year ASC
 ```
 
 ```
