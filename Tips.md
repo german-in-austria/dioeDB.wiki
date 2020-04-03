@@ -1,5 +1,3 @@
-# Tips
-
 ## Tokenreihung aller Transkripte aktuallisieren:
 docker shell:
 ```
