@@ -10,3 +10,9 @@ for aTranscript in adbmodels.transcript.objects.all():
 	print('resetTranskriptTokenReihung', aTranscript.pk)
 	resetTranskriptTokenReihung(aTranscript.pk)
 ```
+
+Update für Events/Informanten Verknüpfung zu Transkripte:
+```
+/routes/fx/updateInformants/
+/routes/fx/updateEvents/
+```
