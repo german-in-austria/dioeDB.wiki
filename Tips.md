@@ -13,6 +13,5 @@ for aTranscript in adbmodels.transcript.objects.all():
 
 Update für Events/Informanten Verknüpfung zu Transkripte:
 ```
-/routes/fx/updateInformants/
 /routes/fx/updateEvents/
 ```
