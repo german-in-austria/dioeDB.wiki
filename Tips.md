@@ -1,3 +1,11 @@
+## Statistik
+
+`sudo docker exec $(sudo docker ps -q --filter name=r-dioe-db-dioe-db-app-1) python3.5 /home/docker/code/app/manage.py create_statistic`
+
+## Materialized View für Annosent aktuallisieren
+
+`sudo docker exec $(sudo docker ps -q --filter name=r-dioe-db-dioe-db-app-1) python3.5 /home/docker/code/app/manage.py refresh_adhocsentences`
+
 ## Tokenreihung aller Transkripte aktuallisieren:
 docker shell:
 ```
