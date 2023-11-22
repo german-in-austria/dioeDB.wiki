@@ -31,3 +31,9 @@ docker shell:
 cd home/docker/code/app
 python3.5 manage.py anno_anonym
 ```
+### Aufgaben
+docker shell:
+```
+cd home/docker/code/app
+python3.5 manage.py auf_anonym
+```
