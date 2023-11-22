@@ -23,3 +23,11 @@ Update für Events/Informanten Verknüpfung zu Transkripte:
 ```
 /routes/fx/updateEvents/
 ```
+
+## Anonymisieren
+### Transkripte
+docker shell:
+```
+cd home/docker/code/app
+python3.5 manage.py anno_anonym
+```
